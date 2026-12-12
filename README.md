@@ -53,8 +53,8 @@ sibling repos use: a stable identity layer, then a `structure/` vs.
 **What this repo is not**: it is not the item master - the real items
 live in the runtime system, and the items here are examples (ADR-0002).
 It does not track live inventory, stock
-levels, or batch/lot instances (that's runtime state in the WMS/ERP -
-here, KCC). It does not define warehouse structure or movement rules
+levels, or batch/lot instances (that's runtime state in the WMS/ERP).
+It does not define warehouse structure or movement rules
 (that's `Topology-as-Code`). It does not define how an order gets split
 or which workflow that triggers (that's `OrderOrchestration-as-Code`).
 This repo only defines: what an item *is* - its physical facts, how it's
@@ -308,8 +308,8 @@ separate-owners/separate-lifecycle reasoning used to keep
   maintained in the WMS/ERP. This repo defines their structure and holds
   example items only (Warehouse-as-Code ADR-0002).
 - **Runtime state**: live stock levels, batch/lot instances, current
-  inventory positions - these live in the WMS/ERP runtime database
-  (KCC), not here.
+  inventory positions - these live in the WMS/ERP runtime database,
+  not here.
 - **Order structure and splitting**: that's `OrderOrchestration-as-Code`.
 - **Warehouse structure and movement rules**: physical layout,
   storage_types, `movement_rules.yaml` - that's `Topology-as-Code`.

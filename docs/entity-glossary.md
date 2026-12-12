@@ -94,7 +94,7 @@ item ids (only its illustrative `examples/` and live orders do).
 It is not the item master: the items here are examples, the real ones
 live in the runtime system (Warehouse-as-Code ADR-0002). It does not
 track live inventory, stock levels, or batch/lot instances -
-that's runtime state in the WMS/ERP (here, KCC). It does not define
+that's runtime state in the WMS/ERP. It does not define
 warehouse structure or movement rules (`Topology-as-Code`). It does not
 define how an order gets split or which workflow that triggers
 (`OrderOrchestration-as-Code`). It does not define how a stock search is
