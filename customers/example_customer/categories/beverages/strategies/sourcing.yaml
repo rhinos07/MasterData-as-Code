@@ -1,3 +1,5 @@
+# Example entries: the real values live in the runtime system, with the
+# item master.
 # Preferred/alternate supplier per item, lead times. Validates against
 # schemas/sourcing.schema.json (per entry).
 

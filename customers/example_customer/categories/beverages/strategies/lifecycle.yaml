@@ -1,3 +1,5 @@
+# Example entries: the real values live in the runtime system, with the
+# item master.
 # Seasonal windows, active/discontinued, substitution. Validates against
 # schemas/lifecycle.schema.json (per entry).
 

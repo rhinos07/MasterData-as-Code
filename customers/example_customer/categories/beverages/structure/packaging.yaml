@@ -1,3 +1,5 @@
+# Example entries: the real values live in the runtime system, with the
+# item master.
 # UOM/packaging hierarchy: each -> case -> pallet. Validates against
 # schemas/packaging.schema.json (per entry).
 #

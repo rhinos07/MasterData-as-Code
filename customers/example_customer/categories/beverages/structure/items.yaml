@@ -1,4 +1,5 @@
-# Item master: id, dimensions, weight, hazmat class, tracking
+# Example items (not an item master - the real one lives in the runtime
+# system): id, dimensions, weight, hazmat class, tracking
 # obligations. Validates against schemas/item.schema.json (per entry).
 # default_uom and tracking inherit from category.yaml's
 # default_attributes unless set here - see tools/compile.py.
