@@ -16,7 +16,7 @@ a path at either level and cascades validation downward automatically.
 | Term | Meaning |
 |---|---|
 | `owner` | A stock owner declared in `company.yaml` `owners` (`id`, `name`). Referenced by `item.owner` / `category.default_attributes.owner`, and by `Allocation-as-Code` `applies_to.owner`. See "Stock Owners". |
-| `item` | A single article/SKU's physical master facts (`structure/items.yaml`): id, description, dimensions, weight, `hazmat_classes` (references `elements/hazmat_classes.yaml`), `default_uom`. `default_uom` may be omitted to inherit the category's `default_attributes.default_uom` - `tools/compile.py` resolves this; `tools/validate.py` errors if neither is set. |
+| `item` | A single article/SKU's physical master facts (`structure/items.yaml`; the entries in this repo are examples, the real item master lives in the runtime system): id, description, dimensions, weight, `hazmat_classes` (references `elements/hazmat_classes.yaml`), `default_uom`. `default_uom` may be omitted to inherit the category's `default_attributes.default_uom` - `tools/compile.py` resolves this; `tools/validate.py` errors if neither is set. |
 | `tracking` | An item's lot, expiry and serial obligations (`schemas/tracking.schema.json`, on the item and on `category.default_attributes.tracking`). `lot`: `none` / `optional` (captured when the supplier provides one) / `required`. `expiry.tracked`, `expiry.min_remaining_at_receipt_days` (minimum remaining shelf life to accept a delivery), `expiry.total_shelf_life_days` (derive the expiry date from a production date). `serial.capture`: `none` / `outbound` (goods issue only) / `always` (from goods receipt on); serial numbers are per base unit, the first entry of the item's `uom_hierarchy`. Modeled after myWMS `ItemData` (`lotMandatory`, `bestBeforeMandatory`, `shelflife`, `serialNoRecordType`). |
 | `packaging` | One item's `each → case → pallet` conversion hierarchy (`structure/packaging.yaml`), ordered smallest-to-largest. Each step's `quantity_of_previous` is how many of the prior uom make up one of this uom; `packaging_material` references `elements/packaging_materials.yaml`. |
 | `barcode` | A code on one packaging level (`uom_hierarchy[].barcodes`): `code`, `type` (`gtin` = GS1 GTIN-8/12/13/14 with verified check digit, `internal` = any owner- or warehouse-assigned code), optional `primary` (at most one per level). Scanning a code identifies item **and** packaging level, so the quantity follows from the hierarchy. Unique per stock owner across the whole company (single-owner company: across the company) - the same GTIN may exist once per owner, because the same goods of two owners are two items. Modeled after myWMS `ItemDataNumber`. |
@@ -91,8 +91,10 @@ item ids (only its illustrative `examples/` and live orders do).
 
 ## What This Repo Is Not
 
-It does not track live inventory, stock levels, or batch/lot instances -
-that's runtime state in the WMS/ERP (here, KCC). It does not define
+It is not the item master: the items here are examples, the real ones
+live in the runtime system (Warehouse-as-Code ADR-0002). It does not
+track live inventory, stock levels, or batch/lot instances -
+that's runtime state in the WMS/ERP. It does not define
 warehouse structure or movement rules (`Topology-as-Code`). It does not
 define how an order gets split or which workflow that triggers
 (`OrderOrchestration-as-Code`). It does not define how a stock search is

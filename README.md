@@ -1,9 +1,17 @@
 # MasterData-as-Code
 
-MasterData-as-Code: declarative, version-controlled description of
-**item/article master data** - physical attributes, packaging/UOM
-hierarchy, sourcing and lifecycle rules - as YAML, validated via CI.
-This is the foundation the sibling repos below reference by item id.
+MasterData-as-Code: declarative, version-controlled description of the
+**item structure** - which physical attributes, packaging/UOM hierarchy,
+tracking obligations, sourcing and lifecycle rules an item carries - as
+YAML, validated via CI. This is the foundation the sibling repos below
+reference by item id.
+
+**The items in this repo are examples, not an item master.** They make
+the structure concrete so it can be validated and executed. The real
+item master belongs to the runtime system (the WMS, or the ERP behind
+it); `schemas/item.schema.json` and the output of `tools/compile.py` are
+the interface contract an item must satisfy there. See
+[Warehouse-as-Code ADR-0002](https://github.com/rhinos07/Warehouse-as-Code/blob/main/docs/adr/0002-item-master-belongs-to-the-runtime-system.md).
 
 ## Related Projects
 
@@ -15,7 +23,7 @@ pattern (JSON Schema validation, `structure/` vs. `strategies/`,
 |---|---|
 | [`Topology-as-Code`](https://github.com/rhinos07/Topology-as-Code) | Physical warehouse structure, material-flow communication, movement/replenishment rules |
 | [`OrderOrchestration-as-Code`](https://github.com/rhinos07/OrderOrchestration-as-Code) | How incoming orders are split, and which downstream workflow each split triggers |
-| **MasterData-as-Code** (this repo) | Item/article master data, packaging/UOM hierarchy, sourcing & lifecycle rules |
+| **MasterData-as-Code** (this repo) | Item structure (with example items): packaging/UOM hierarchy, tracking, sourcing & lifecycle rules |
 | [`Allocation-as-Code`](https://github.com/rhinos07/Allocation-as-Code) | Stock-search configuration (search-zone sequence, selection strategy, constraints) and its inbound counterpart, putaway placement (putaway-zone sequence, placement strategy, constraints) |
 
 This repo owns the load unit, storage condition and UOM catalogs;
@@ -31,8 +39,8 @@ repo - `OrderOrchestration-as-Code`'s `material_request.item_id` and
 | `elements/` | Reusable catalogs (UOM types, packaging materials, hazmat classes) | very rarely | Architect/Compliance |
 | `customers/<customer>/company.yaml` | Tenant/organization identity | very rarely (onboarding/offboarding) | Admin |
 | `customers/<customer>/categories/<category>/category.yaml` | Product category/family identity | rarely | Merchandising Admin |
-| `.../categories/<category>/structure/` | Item master: physical attributes, packaging/UOM hierarchy | rarely (per new item, shape is stable) | Merchandising, strict review |
-| `.../categories/<category>/strategies/` | Sourcing and lifecycle rules | frequently | Procurement / Merchandising Ops, lenient review |
+| `.../categories/<category>/structure/` | Example items: physical attributes, packaging/UOM hierarchy | rarely (when the item structure changes or an example is needed - not per real item) | Architect, strict review |
+| `.../categories/<category>/strategies/` | Example sourcing and lifecycle rules (the shape is specification; real values follow the item into the runtime system) | rarely | Architect, lenient review |
 
 A company can have multiple product categories, and each category groups
 one or more items - **Company → Category → Item**. A category also
@@ -42,9 +50,11 @@ overridden (same pattern as `Topology-as-Code`'s `storage_type.default_attribute
 sibling repos use: a stable identity layer, then a `structure/` vs.
 `strategies/` split by change frequency and reviewer.
 
-**What this repo is not**: it does not track live inventory, stock
-levels, or batch/lot instances (that's runtime state in the WMS/ERP -
-here, KCC). It does not define warehouse structure or movement rules
+**What this repo is not**: it is not the item master - the real items
+live in the runtime system, and the items here are examples (ADR-0002).
+It does not track live inventory, stock
+levels, or batch/lot instances (that's runtime state in the WMS/ERP).
+It does not define warehouse structure or movement rules
 (that's `Topology-as-Code`). It does not define how an order gets split
 or which workflow that triggers (that's `OrderOrchestration-as-Code`).
 This repo only defines: what an item *is* - its physical facts, how it's
@@ -72,7 +82,7 @@ master-data-definitions/
 │           └── <category>/                  # = Product category/family
 │               ├── category.yaml            # Imports structure/strategies below
 │               ├── structure/                       # Item facts (stable)
-│               │   ├── items.yaml                   # Item master: id, dimensions, weight, hazmat class, tracking
+│               │   ├── items.yaml                   # Example items: id, dimensions, weight, hazmat class, tracking
 │               │   └── packaging.yaml               # UOM/packaging hierarchy each -> case -> pallet, barcodes per level
 │               └── strategies/                       # Process rules (changes often)
 │                   ├── sourcing.yaml                 # Preferred/alternate supplier per item, lead times
@@ -294,9 +304,12 @@ separate-owners/separate-lifecycle reasoning used to keep
 
 ### Out of Scope (By Design)
 
+- **The real item master**: the articles a warehouse actually stocks are
+  maintained in the WMS/ERP. This repo defines their structure and holds
+  example items only (Warehouse-as-Code ADR-0002).
 - **Runtime state**: live stock levels, batch/lot instances, current
-  inventory positions - these live in the WMS/ERP runtime database
-  (KCC), not here.
+  inventory positions - these live in the WMS/ERP runtime database,
+  not here.
 - **Order structure and splitting**: that's `OrderOrchestration-as-Code`.
 - **Warehouse structure and movement rules**: physical layout,
   storage_types, `movement_rules.yaml` - that's `Topology-as-Code`.
